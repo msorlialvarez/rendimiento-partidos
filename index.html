@@ -1047,6 +1047,10 @@ function deriveStats(texts) {
   fta += n1TLF * 1;
   ftm += n2TLC * 2; fta += n2TLC * 2;
   fta += n2TLF * 2;
+  // Viaje de 3 tiros libres (falta en tiro de 3): 3TLC = 3 convertidos.
+  const n3TLC = countTag('3TLC'), n3TLF = countTag('3TLF');
+  ftm += n3TLC * 3; fta += n3TLC * 3;
+  fta += n3TLF * 3;
   if (isAndOne) { fta += 1; if (!hasTag('F')) ftm += 1; }
 
   const fgm = (shotType && made) ? 1 : 0;
